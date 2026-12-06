@@ -1,7 +1,7 @@
 [package]
-name = "skia-wgpu"
+name = "nimuo-skia-wgpu"
 description = "Runs Skia's Graphite Dawn backend on the wgpu crate"
-homepage = "https://github.com/rust-skia/rust-skia/tree/master/skia-wgpu"
+homepage = "https://github.com/nimuo/rust-skia/tree/main/skia-wgpu"
 repository = "https://github.com/rust-skia/rust-skia"
 license = "MIT"
 readme = "README.md"
@@ -23,5 +23,5 @@ features = ["wgpu-30"]
 wgpu-30 = ["dep:wgpu30", "skia-bindings/wgpu"]
 
 [dependencies]
-skia-bindings = { version = "=0.158.0", path = "../skia-bindings", default-features = false }
+skia-bindings = { version = "=0.158.0", path = "../skia-bindings", package = "niumo-skia-bindings", default-features = false }
 wgpu30 = { package = "wgpu", version = "30", optional = true }

@@ -20,11 +20,8 @@ pub fn skia_binaries_url() -> Option<String> {
 
 /// The default URL template to download the binaries from.
 pub fn skia_binaries_url_default() -> String {
-    concat!(
-        env!("CARGO_PKG_REPOSITORY"),
-        "/releases/download/{tag}/skia-binaries-{key}.tar.gz"
-    )
-    .into()
+    "https://github.com/nimuo/rust-skia/releases/download/{tag}/skia-binaries-{key}.tar.gz"
+        .into()
 }
 
 /// Force to build Skia, even if there is a binary available.

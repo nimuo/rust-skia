@@ -2,6 +2,7 @@
 name = "nimuo-skia-safe"
 description = "Safe Skia Bindings for Rust"
 repository = "https://github.com/nimuo/rust-skia"
+documentation = "https://docs.rs/skia-safe"
 readme = "README.md"
 # 5 max
 keywords = ["skia", "rust-bindings", "vulkan", "opengl", "pdf"]
@@ -15,7 +16,7 @@ categories = [
 ]
 license = "MIT"
 
-version = "0.158.0"
+version = "0.158.1"
 authors = ["Armin Sander <armin@replicator.org>"]
 edition.workspace = true
 rust-version.workspace = true
@@ -23,16 +24,58 @@ rust-version.workspace = true
 # The features that docs.rs documents. docs.rs builds no Skia: `skia-bindings` copies the bindings
 # that `just publish-bindings-docs` generated with these features (`bindings_docs.rs`).
 [package.metadata.docs.rs]
-features = ["ganesh", "gl", "textlayout", "svg", "skottie", "ureq", "webp", "vulkan", "wgpu"]
+features = [
+    "ganesh",
+    "gl",
+    "textlayout",
+    "svg",
+    "skottie",
+    "ureq",
+    "webp",
+    "vulkan",
+    "wgpu",
+]
 
 [lib]
 doctest = false
 
 [features]
 default = ["binary-cache", "embed-icudtl", "pdf", "jpeg"]
-all-linux = ["ganesh", "gl", "egl", "vulkan", "x11", "wayland", "textlayout", "svg", "skottie", "webp", "graphite"]
-all-windows = ["ganesh", "gl", "vulkan", "d3d", "textlayout", "svg", "skottie", "webp", "graphite"]
-all-macos = ["ganesh", "gl", "vulkan", "metal", "textlayout", "svg", "skottie", "webp", "graphite"]
+all-linux = [
+    "ganesh",
+    "gl",
+    "egl",
+    "vulkan",
+    "x11",
+    "wayland",
+    "textlayout",
+    "svg",
+    "skottie",
+    "webp",
+    "graphite",
+]
+all-windows = [
+    "ganesh",
+    "gl",
+    "vulkan",
+    "d3d",
+    "textlayout",
+    "svg",
+    "skottie",
+    "webp",
+    "graphite",
+]
+all-macos = [
+    "ganesh",
+    "gl",
+    "vulkan",
+    "metal",
+    "textlayout",
+    "svg",
+    "skottie",
+    "webp",
+    "graphite",
+]
 gl = ["ganesh", "skia-bindings/gl"]
 egl = ["gl", "skia-bindings/egl"]
 x11 = ["gl", "skia-bindings/x11"]
@@ -41,8 +84,18 @@ vulkan = ["skia-bindings/vulkan"]
 metal = ["skia-bindings/metal"]
 d3d = ["ganesh", "windows", "skia-bindings/d3d"]
 textlayout = ["skia-bindings/textlayout"]
-svg = ["skia-bindings/svg", "dep:base64", "dep:percent-encoding", "skia-svg-macros"]
-skottie = ["skia-bindings/skottie", "textlayout", "dep:base64", "dep:percent-encoding"]
+svg = [
+    "skia-bindings/svg",
+    "dep:base64",
+    "dep:percent-encoding",
+    "skia-svg-macros",
+]
+skottie = [
+    "skia-bindings/skottie",
+    "textlayout",
+    "dep:base64",
+    "dep:percent-encoding",
+]
 pdf = ["skia-bindings/pdf", "jpeg"]
 jpeg = ["skia-bindings/jpeg"]
 ureq = ["dep:ureq"]
@@ -77,7 +130,8 @@ _wgpu = ["graphite", "dep:skia-wgpu"]
 
 [dependencies]
 bitflags = "2.0"
-skia-bindings = { version = "=0.157.0", path = "../skia-bindings", package = "niumo-skia-bindings", default-features = false }
+skia-bindings = { version = "=0.158.1", path = "../skia-bindings", package = "niumo-skia-bindings", default-features = false }
+skia-wgpu = { version = "=0.158.1", path = "../skia-wgpu", package = "nimuo-skia-wgpu", optional = true }
 
 
 # D3D types & ComPtr
@@ -95,7 +149,7 @@ windows = { version = "0.62.0", features = [
 ureq = { version = "3.0.4", optional = true }
 base64 = { version = "0.23.0", optional = true }
 percent-encoding = { version = "2.3.1", optional = true }
-skia-svg-macros = { version = "0.2.1", path = "../skia-svg-macros", optional = true }
+skia-svg-macros = { version = "0.2.0", optional = true }
 
 [dev-dependencies]
 
@@ -129,17 +183,38 @@ vulkano = { version = "0.35" }
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dev-dependencies]
 objc2 = { version = "0.6.3", default-features = false }
 objc2-core-foundation = { version = "0.3.2", default-features = false }
-objc2-metal = { version = "0.3.2", default-features = false, features = ["MTLDevice", "MTLCommandBuffer", "MTLCommandQueue", "MTLDrawable", "MTLPixelFormat", "MTLAllocation", "MTLResource", "MTLTexture"] }
-objc2-quartz-core = { version = "0.3.2", default-features = false, features = ["objc2-core-foundation", "objc2-metal", "CAMetalLayer"] }
+objc2-metal = { version = "0.3.2", default-features = false, features = [
+    "MTLDevice",
+    "MTLCommandBuffer",
+    "MTLCommandQueue",
+    "MTLDrawable",
+    "MTLPixelFormat",
+    "MTLAllocation",
+    "MTLResource",
+    "MTLTexture",
+] }
+objc2-quartz-core = { version = "0.3.2", default-features = false, features = [
+    "objc2-core-foundation",
+    "objc2-metal",
+    "CAMetalLayer",
+] }
 raw-window-handle = "0.6.0"
 
 # metal-window & metal-window-graphite (macOS)
 [target.'cfg(target_os = "macos")'.dev-dependencies]
-objc2-app-kit = { version = "0.3.2", default-features = false, features = ["objc2-quartz-core", "NSView", "NSResponder"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "objc2-quartz-core",
+    "NSView",
+    "NSResponder",
+] }
 
 # metal-window (iOS)
 [target.'cfg(target_os = "ios")'.dev-dependencies]
-objc2-ui-kit = { version = "0.3.2", default-features = false, features = ["objc2-quartz-core", "UIView", "UIResponder"] }
+objc2-ui-kit = { version = "0.3.2", default-features = false, features = [
+    "objc2-quartz-core",
+    "UIView",
+    "UIResponder",
+] }
 
 # d3d-window
 [target.'cfg(target_os = "windows")'.dev-dependencies]

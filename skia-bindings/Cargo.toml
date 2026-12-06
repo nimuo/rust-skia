@@ -2,13 +2,13 @@
 
 name = "niumo-skia-bindings"
 description = "Skia Bindings for Rust"
-repository = "https://github.com/nimuo/rust-skia"
+repository = "https://github.com/nimuo/rust-skia/tree/main/skia-bindings"
 readme = "README.md"
 keywords = ["skia", "rust-bindings", "vulkan", "opengl", "pdf"]
 categories = ["external-ffi-bindings", "graphics", "multimedia::images", "rendering::graphics-api", "visualization"]
 license = "MIT"
 
-version = "0.158.0"
+version = "0.158.1"
 authors = ["LongYinan <lynweklm@gmail.com>", "Armin Sander <armin@replicator.org>"]
 edition.workspace = true
 rust-version.workspace = true

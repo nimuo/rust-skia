@@ -3,6 +3,9 @@ name: Build
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   APP_NAME: skia
   SKIA_DEBUG: 0
@@ -37,7 +40,8 @@ jobs:
       - name: Install LLVM and Clang
         uses: KyleMayes/install-llvm-action@v2
         with:
-          version: "21.1.8"
+          version: "22.1.8"
+          force-url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-win64.exe"
 
       - name: Setup Ninja
         uses: ashutoshvarma/setup-ninja@v1.1
@@ -165,7 +169,8 @@ jobs:
       - name: Install LLVM and Clang
         uses: KyleMayes/install-llvm-action@v2
         with:
-          version: "21.1.8"
+          version: "22.1.8"
+          force-url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/LLVM-22.1.8-macOS-ARM64.tar.xz"
 
       - name: Setup Ninja
         uses: ashutoshvarma/setup-ninja@v1.1

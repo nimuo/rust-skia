@@ -7,4 +7,4 @@ publish = false
 
 [dependencies]
 # Draws via skia-safe, but only needs the default (CPU) features:
-skia-safe = { path = "../skia-safe" }
+skia-safe = { path = "../skia-safe", package = "nimuo-skia-safe" }

@@ -1,15 +1,14 @@
 [package]
 
-name = "skia-bindings"
+name = "niumo-skia-bindings"
 description = "Skia Bindings for Rust"
-homepage = "https://github.com/rust-skia/rust-skia/tree/master/skia-bindings"
-repository = "https://github.com/rust-skia/rust-skia"
+repository = "https://github.com/nimuo/rust-skia"
 readme = "README.md"
 keywords = ["skia", "rust-bindings", "vulkan", "opengl", "pdf"]
 categories = ["external-ffi-bindings", "graphics", "multimedia::images", "rendering::graphics-api", "visualization"]
 license = "MIT"
 
-version = "0.157.0"
+version = "0.158.0"
 authors = ["LongYinan <lynweklm@gmail.com>", "Armin Sander <armin@replicator.org>"]
 edition.workspace = true
 rust-version.workspace = true
@@ -33,7 +32,14 @@ doctest = false
 # prefixed with "skia-" it names the unpacked root directory, so keep it short because
 # filesystem path sizes are restricted.
 [package.metadata]
-skia = "m157.2"
+skia = "m158.5"
+# The Dawn revision that Skia's upstream `DEPS` pins for this milestone. The `wgpu` feature
+# generates Skia's WebGPU headers from it (ADR 0003).
+dawn = "1716e88cc9e58398fab5d4473f7f2e858667b677"
+# The Python packages that Dawn's generator imports, at the revisions that Skia's upstream `DEPS`
+# pins for this milestone. The fork's `DEPS` does not sync them.
+jinja2 = "c3027d884967773057bf74b957e3fea87e5df4d7"
+markupsafe = "4256084ae14175d38a3ff7d739dca83ae49ccec6"
 
 [features]
 default = ["binary-cache", "embed-icudtl", "pdf"]
@@ -52,6 +58,9 @@ webp-encode = []
 webp-decode = []
 pdf = ["jpeg"]
 graphite = []
+# Graphite's Dawn backend, but no WebGPU implementation (ADR 0003). Its `wgpu*` calls stay
+# undefined, and `skia-wgpu` exports them on the `wgpu` crate (ADR 0004).
+wgpu = ["graphite"]
 # sys libraries
 use-system-jpeg-turbo = ["dep:mozjpeg-sys"]
 # `textlayout` because `SkSVGTextContext::SkSVGTextContext()` invokes `SkShaper::Make`.
@@ -61,6 +70,8 @@ binary-cache = ["dep:flate2", "dep:tar"]
 embed-icudtl = []
 embed-freetype = []
 freetype-woff2 = []
+# Build FreeType next to CoreText (macOS) and DirectWrite (Windows), for `FontMgr::custom_empty()`.
+freetype-alongside-native = []
 # Panic when any compilation steps are required to run.
 # See <https://github.com/rust-skia/rust-skia/pull/1121>.
 no-compile = []
@@ -74,7 +85,7 @@ mozjpeg-sys = { version = "2", features = ["with_simd"], optional = true }
 
 [build-dependencies]
 cc = { version = "1.1.28" }
-bindgen = { version = "0.73.2" }
+bindgen = { version = "0.73.2", default-features = false, features = ["logging", "runtime"] }
 pkg-config = "0.3.32"
 
 # For enum variant name replacements.
@@ -93,7 +104,7 @@ toml = "1.0.3"
 [dev-dependencies]
 # build dependencies duplicated for testing :(
 cc = { version = "1.1.28" }
-bindgen = { version = "0.73.2" }
+bindgen = { version = "0.73.2", default-features = false, features = ["logging", "runtime"] }
 pkg-config = "0.3.32"
 regex = "1.12.3"
 heck = "0.5.0"

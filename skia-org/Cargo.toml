@@ -2,7 +2,6 @@
 name = "skia-org"
 
 description = "Renders examples from skia.org with rust-skia"
-homepage = "https://github.com/rust-skia/rust-skia"
 repository = "https://github.com/rust-skia/rust-skia"
 # 5 max
 keywords = ["skia", "rust-bindings", "vulkan", "opengl", "pdf"]
@@ -35,9 +34,10 @@ d3d = ["skia-safe/d3d", "dep:windows"]
 textlayout = ["skia-safe/textlayout"]
 webp = ["skia-safe/webp"]
 svg = ["skia-safe/svg"]
+wgpu = ["skia-safe/wgpu"]
 
 [dependencies]
-skia-safe = { path = "../skia-safe" }
+skia-safe = { path = "../skia-safe", package = "nimuo-skia-safe" }
 
 # 0.25.1 fails to build on iOS targets on macOS: https://github.com/servo/rust-offscreen-rendering-context/pull/150 
 offscreen_gl_context = { git = "https://github.com/rust-skia/rust-offscreen-rendering-context", rev = "82b022cd0e42baaabfb82c319c9785a84a04f395", optional = true }
